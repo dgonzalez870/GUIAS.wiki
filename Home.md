@@ -28,4 +28,6 @@ En este corto tutorial se describen los pasos necesarios para configurar el cont
 8. Escribir el comando **git remote -v**, con este se verifica la configuración anterior.
 9. Para cargar los cambios al repositorio remoto que se ha establecido momo origen debe escribirse el comando **git push origin master**
 10. Introducir el nombre de usuario y contraseña.
+11. En **Android Studio** ir a **File>Settings>Version Control**, si no ha sido registradio el proyecto debe aparecer bajo **unregistered roots**, seleccionar el proyecto y hacer click sobre el símbolo **+** y luego en **Ok**. 
+12. En **Android Studio** en la barra de menus seleccionar **VCS** y hacer click en **Enable Version Control Integration** y seleccionar **Git**.
 
