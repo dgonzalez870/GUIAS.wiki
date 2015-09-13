@@ -23,4 +23,9 @@ En este corto tutorial se describen los pasos necesarios para configurar el cont
 3. Escribir el comando **git init**, con esto se inicializa un repositorio git local para el proyecto.
 4. Escribir el comando **git add .**, con esto se añaden todos los archivos al repositorio local a la espera del commit.
 5. Escribir el comando **git commit -m "mensaje del commit"**. La opción **-m** permite añadir un mensaje. 
+6. Crear un repositorio en [github](https://github.com/) y copiar la **url**.
+7. Escribir el comando **git remote add origin https://github.com/usuario/repositorio.git** donde usuario debe ser el nombre del **usuario registrado en github** y **repositorio** es el nombre de un repositorio en **github**, con esto se configura el repositorio remoto.
+8. Escribir el comando **git remote -v**, con este se verifica la configuración anterior.
+9. Para cargar los cambios al repositorio remoto que se ha establecido momo origen debe escribirse el comando **git push origin master**
+10. Introducir el nombre de usuario y contraseña.
 
