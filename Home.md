@@ -14,5 +14,13 @@ En este corto tutorial se describen los pasos necesarios para configurar el cont
   8. Hacer click en Aceptar.
   9. Para verificar que la configuración es correcta ir a la línea de comandos y escribir la siguiente instrucción: **git --version**, debe aparecer: **git version...**.
 3. En **Android Studio** ir a **File>Settings** o a través de las teclas **Ctrl+Alt+S**, ir al menú **Version Control>Git**, en la parte superior derecha hacer click en **Test**, debe aparecer el mensaje **"Git executed successfully"**
-4. En la barra de menus seleccionar **VCS** y hacer click en **Enable Version Control Integration** y seleccionar **Git**. 
+4. En la barra de menus seleccionar **VCS** y hacer click en **Enable Version Control Integration** y seleccionar **Git**.
+
+## Asociar un proyecto a un repositorio GitHub
+
+1. Crear un proyecto en **Android Studio**.
+2. Utilizando la línea de comandos ir a la carpeta del proyecto.
+3. Escribir el comando **git init**, con esto se inicializa un repositorio git local para el proyecto.
+4. Escribir el comando **git add .**, con esto se añaden todos los archivos al repositorio local a la espera del commit.
+5. Escribir el comando **git commit -m "mensaje del commit"**. La opción **-m** permite añadir un mensaje. 
 
