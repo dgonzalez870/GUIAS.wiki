@@ -100,6 +100,24 @@ Hasta este punto se ha creado un **Activity**, en la aplicacioón **Android** lo
 4. En el nodo **intent-filter** añadir el siguiente elemento: `<action android:name="android.intent.action.MAIN"/>` 
 5. En el nodo **intent-filter** añadir el siguiente elemento: `<category android:name="android.intent.category.LAUNCHER"/>`
 
+El código debe ser el siguiente
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.prueba.holaAndroid">
+
+    <application android:allowBackup="true" android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme">
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
+```
 Con los pasos anteriores se ha declarado el **Activity** como un componente de la aplicación en el manifiesto y además se le ha dado los atributos para ser el punto de entrada de la aplicación. Una vez que la aplicación se ejecute este Activty será lo primero que se despliegue en la pantalla.
 
  
