@@ -8,7 +8,12 @@ A continuación se describen los pasos para crear un proyecto básico en **Andro
 5. Editar **Package name** y colocar **com.prueba.holaAndroid** y hacer click en **Next**.
 6. En el siguiente diálogo dejar marcada la opción **Phone and Tablet** y seleccionar Minimun SDK API 9: Android 2.3 (Gingerbread).
 7. Seleccionar **Add no Activity** y click sobre **Finish** 
-8. En el explorador del proyecto, ubicado en la parte izquierda de la pantalla, en vista modo **Android**, ir al nodo **app>manifest>AndroidManifest.xml**. La vista del archivo debe ser la siguiente: 
+![Add No Activity](https://raw.githubusercontent.com/dgonzalez870/GUIAS/master/holaAndroid/adnoactivity.png)
+8. En el explorador del proyecto, ubicado en la parte izquierda de la pantalla, en vista modo **Android**, ir al nodo **app>manifest>AndroidManifest.xml**.
+
+![vista explorer](https://raw.githubusercontent.com/dgonzalez870/GUIAS/master/holaAndroid/explorer.png)
+
+La vista del archivo debe ser la siguiente: 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.prueba.holaAndroid">
@@ -33,7 +38,10 @@ Un **layout** es un archivo XML que describe los componentes de la interfaz grá
   * gravity=center
   * text=Hola Android.
   * testSize=40sp.
-13. Hacer click sobre la pestaña **Text** en la parte inferior izquierda del panel. El resultado del código XML debe ser el siguiente:
+13. Hacer click sobre la pestaña **Text** en la parte inferior izquierda del panel. 
+![Texto Xml](https://raw.githubusercontent.com/dgonzalez870/GUIAS/master/holaAndroid/layoutToText.png)
+
+El resultado del código XML debe ser el siguiente:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
