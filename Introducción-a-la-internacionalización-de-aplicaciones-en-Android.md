@@ -1,3 +1,3 @@
 En esta sección se explica como crear recursos para que el sistema adapte automáticamente el idioma de nuestra aplicación según la configuración de idioma del dispositivo en el que se ejecuta.
 
-En el proyecto [HolaAndroid](https://github.com/dgonzalez870/GUIAS/wiki/Hola-Mundo-Android-Studio), 
+1. En el proyecto [HolaAndroid](https://github.com/dgonzalez870/GUIAS/wiki/Hola-Mundo-Android-Studio) o en cualquier otro, ir a la carpeta **res** en el explorador del proyecto y hacer click derecho sobre esta, seleccionar **New>Android resource directory**, en la opción nombre colocar **values-es**, es representa el código ISO pata el lenguaje español. Repetir este procedimiento para crear otro directoriocon el nombre **values-en**.
