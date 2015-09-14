@@ -55,6 +55,39 @@ Un **layout** es un archivo XML que describe los componentes de la interfaz grá
 
 Un **Activity** (Actividad) es el principal componente de una aplicación **Android**. Es una **clase Java** que provee el funcionamiento de la interfaz gráfica. a continuación se describe el procedimiento para crear un Activity de cero, es decir, sin el uso de las plantillas provistas por **Android Studio**.
 
-9. En vista modo **Android** hacer click derecho sobre **app>java>com.prueba.holaAndroid** y seleccionar **New>Java Class**
-10. En el nombre de la clase colocar **MainActivity**.
+1. En vista modo **Android** hacer click derecho sobre **app>java>com.prueba.holaAndroid** y seleccionar **New>Java Class**
+2. En el nombre de la clase colocar **MainActivity**.
+3. Convertir la clase en una subclase de la clase **Activity**.
+4. Asegurarse de que esté presente el siguiente import: `import android.app.Activity;`
+```java
+package com.prueba.holaAndroid;
+
+import android.app.Activity;
+
+/**
+ * Created by JARAMILLO on 13/09/2015.
+ */
+public class MainActivity extends Activity{
+}
+```
+#### Implemetar el plrimer método del Activity
+1. Ir a la barra de menúes **Code>Override Methods...**, de la lista que se despliega seleccionar **onCreate(Bundle savedInstanceState)**.
+2. Escribir la siguiente instrucción: `setContentView(R.layout.layout_main)`, con esa instrucción se le dice al **Activity** que la vista será la del layout que se ha creado en los pasos anteriores. la vista del código en este paso es la siguiente:
+```java
+package com.prueba.holaAndroid;
+
+import android.app.Activity;
+import android.os.Bundle;
+
+/**
+ * Created by JARAMILLO on 13/09/2015.
+ */
+public class MainActivity extends Activity{
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.layout_main);
+    }
+}
+```
  
