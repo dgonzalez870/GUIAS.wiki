@@ -90,4 +90,16 @@ public class MainActivity extends Activity{
     }
 }
 ```
+#### Declarar el Activity en el Manifiesto
+
+Hasta este punto se ha creado un **Activity**, en la aplicacioón **Android** los **Activities** deben ser declarados como componentes de aplicación en el manifiesto.
+
+1. Abrir el archivo AndroidManifest.xml
+2. En el nodo **application** añadir lo siguiente: `<activity android:name=".MainActivity"></activity>`.
+3. En el nodo **activity** añadir el siguiente elemento: `<intent-filter></intent-filter>`.
+4. En el nodo **intent-filter** añadir el siguiente elemento: `<action android:name="android.intent.action.MAIN"/>` 
+5. En el nodo **intent-filter** añadir el siguiente elemento: `<category android:name="android.intent.category.LAUNCHER"/>`
+
+Con los pasos anteriores se ha declarado el **Activity** como un componente de la aplicación en el manifiesto y además se le ha dado los atributos para ser el punto de entrada de la aplicación. Una vez que la aplicación se ejecute este Activty será lo primero que se despliegue en la pantalla.
+
  
