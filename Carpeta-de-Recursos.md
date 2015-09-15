@@ -19,6 +19,13 @@ El siguiente ejemplo muestra la definición de recursos del tipo **string** en e
     <string name="string_saludo">¡¡Hola Android!!</string>
 </resources>
 ```
+
+***
+
+>>**Nota:** una buena práctica es definir todos los **strings** utilizados en la interfaz gráfica como recursos xml.
+
+***
+
 Los strings serán referenciados en el código **Java** en forma estática, por ejemplo: `R.string.nombre_string`. En otros archivos de recursos **xml** la referencia a strings ya definidos se realiza a través de la siguiente sintaxis: `@string\nombre_string`. Por ejemplo para cargar el texto en un **TextView** definido en un archivo de **layout** en el siguiente fragmento de código:
 
 ```xml
