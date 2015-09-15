@@ -19,4 +19,22 @@ El siguiente ejemplo muestra la definición de recursos del tipo **string** en e
     <string name="string_saludo">¡¡Hola Android!!</string>
 </resources>
 ```
-Los strings serán referenciados en el código en forma estática, por ejemplo: `R.string.nombre_string`. 
+Los strings serán referenciados en el código **Java** en forma estática, por ejemplo: `R.string.nombre_string`. En otros archivos de recursos **xml** la referencia a strings ya definidos se realiza a través de la siguiente sintaxis: `@string\nombre_string`. Por ejemplo para cargar el texto en un **TextView** definido en un archivo de **layout** en el siguiente fragmento de código:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/string_saludo"
+        android:id="@+id/textView"
+        android:textStyle="bold"
+        android:textSize="40sp" />
+</LinearLayout>
+```  
+
+En el ejemplo anterior se observa la instrucción `android:id="@+id/textView"`, el signo **"+"** le dice al sistema que debe crear la referencia al recurso.
