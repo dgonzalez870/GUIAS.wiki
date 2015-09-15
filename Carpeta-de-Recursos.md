@@ -1,0 +1,13 @@
+# Recursos de la Aplicación
+
+Los recursos de la aplicación se encuentran en el árbol del proyecto en el directorio **res**. En el directorio de recursos se pueden encontrar los siguientes elementos:
+
+1. **Drawables:** Elementos de imágenes a ser utilizados en la interfaz gráfica.
+2. **Layouts:** Elementos de presentación de la interfaz gráfica, son archivos **xml** que describen la disposición de los elementos de la interfaz gráfica.
+3. **mipmap:** Directorios que contienen los iconos que identifican la aplicación.
+4. **values:** Directorio de recursos genéricos definidos en archivos xml. Los recursos genéricos son de los siguientes tipos:
+ * **Strings:** Guarda una lista de cadenas de texto que es mapeada en la aplicación para ser presentada en la interfaz gráfica según sea requerida.
+ * **Styles:** Guarda una definición de estilos para la presentación de la interfaz gráfica.
+ * **Dimen:** Guarda una lista de dimensiones para los elementos de la interfaz gráfica.
+
+El sistema genera automáticamente una referencia los elementos presentes en el directorio de recursos, dicha referencia es in número entero que se encuentra en el archivo **R.java**
