@@ -10,4 +10,4 @@ Los recursos de la aplicación se encuentran en el árbol del proyecto en el dir
  * **Styles:** Guarda una definición de estilos para la presentación de la interfaz gráfica.
  * **Dimen:** Guarda una lista de dimensiones para los elementos de la interfaz gráfica.
 
-El sistema genera automáticamente una referencia los elementos presentes en el directorio de recursos, dicha referencia es in número entero que se encuentra en el archivo **R.java**
+El sistema genera automáticamente una referencia los elementos presentes en el directorio de recursos, dicha referencia es in número entero que se encuentra en el archivo **R.java.** La referencia sirve para crear instancias de los recursos en tiempo de desarrollo, por ejemplo para cargar una vista a un **Activity** se utiliza la instrucción `setContentView(R.layout.nombre_layout)`, de esta manera se hace referencia a un recurso del tipo **layout** con nombre "nombre_layout".
