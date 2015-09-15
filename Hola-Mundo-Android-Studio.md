@@ -1,4 +1,4 @@
-# Creación de un proyecto en Android Studio
+# 1. Creación de un proyecto en Android Studio
 A continuación se describen los pasos para crear un proyecto básico en **Android Studio** (el código completo se encuentra en [este enlace](https://github.com/dgonzalez870/HolaAndroid.git))
 
 1. Ejecutar **Android Studio**
