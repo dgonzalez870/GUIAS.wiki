@@ -199,6 +199,23 @@ El siguiente paso es crear atributos String que servirán de instrucciones para 
 
 ***
 
+>>**Nota:** Las variables CREAR_TABLA_XX guardan como valores sentencias **SQL** para la creación de tablas con la siguiente sintaxis: 
+```sql
+CREATE TABLE NOMBRE_TABLA(NOMBRE_COLUMNA1 TIPO_DE_DATO1, NOMBRE_COLUMNA1 TIPO_DE_DATO1...)
+```
+
+En el método **onCreate** añadir la siguiente instrucción: `sqLiteDatabase.execSQL(CREAR_TABLA_REGISTROS);`, **onCreate** pasa como parámetro una instancia de **SQLiteDatabase** que representa la base de datos **SQLite** que ha sido creada, con esta instrucción se crea la tabla de registros en la base de datos. El método **onCreate** se ejecuta solo cuando se crea la base de datos, esto ocurre con la invocación del método `getWritableDatabase` ó `getReadableDatabase`, desde una instancia de **BDHelper** esto se explicará en lineas siguientes.
+```java
+    @Override
+    public void onCreate(SQLiteDatabase sqLiteDatabase) {
+        sqLiteDatabase.execSQL(CREAR_TABLA_REGISTROS);
+    }
+```
+
+***
+
+***
+
 ##Referencias
 1. [Opciones de Almacenamiento (Bases de Datos)](http://developer.android.com/guide/topics/data/data-storage.html#db)
 
