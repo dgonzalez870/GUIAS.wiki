@@ -25,6 +25,12 @@ Los pasos necesarios para crear, acceder y actualizar una base de datos **SQLite
 
 En este ejemplo se utiliza el elemento **Chronometer** definido en Android, los registros del cronómetro serán almacenados en una base de datos **SQLite**.
 
+###Funcionamiento Requerido:
+1. Debe tener un cronómetro que presente en pantalla el tiempo transcurrido.
+2. Debe tener una lista que presente en pantalla los registros anteriores del cronómetro.
+3. Debe incluir un botón inicie el cronómetro y lo detenga, este botón debe presentar el texto **Iniciar** cuando el cronómetro está detenido y **Detener** cuando el cronómetro ha sido iniciado.
+4. Cada vez que el cronómetro sea detenido, el registro de tiempo debe ser almacenado en una base de datos **SQLite**.
+
 En **Android Studio** ó  **Eclipse** cree un nuevo proyecto llamado **Cronometro** (se ha omitido el acento intencionalmente) con la siguiente configuración:
  * **Package name:** com.prueba.cronometro
  * **Minimun SDK:** API 10: Android 2.3.3
@@ -72,7 +78,10 @@ Cambiar la raíz del layout de **RelativeLayout** a **LinearLayout** con orienta
  * **android:layout_height**="0dp"
  * **android:layout_weight**="1"
  * **android:onClick**="controlCronometro"
- * **android:text**="Iniciar" 
+ * **android:text**="Iniciar"
+
+ El atributo **oClick** del botón hace referencia al método que controla el funcionamiento del cronómetro en la clase **CronometroActivity**.
+ 
  El código completo del layout es el siguiente:
  ```xml
  <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -161,6 +170,8 @@ public class CronometroActivity extends AppCompatActivity {
     }
 }
 ```
+
+
 ###3. Configuración de la base de datos SQLite.
 
 Crear una subclase de **SQLiteOpenHelper** con el nombre **BDHelper** en el paquete **com.prueba.cronometro**, implementar los métodos **onCreate** y **onUpgrade** e implementar un constructor que haga referencia al constructor de la clase madre (super). En este punto el código es el siguiente:
