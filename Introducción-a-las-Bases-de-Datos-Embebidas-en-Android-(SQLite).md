@@ -213,6 +213,20 @@ Los pasos para escribir en la base de datos se describen a continuación:
 5. Insertar los datos en la tabla haciendo uso de la instrucción **insert** `bd.insert(BDHelper.NOMBRE_TABLA_REG, null, values)`, esta instrucción retorna -1 si ocurre un error en la inserción de datos.
 6. Cerrar la base de datos `bd.close();`.
 
+### <a name="lecturaEnBD"> Lectura en la base de datos
+Los pasos para leer los registros de la base de datos se describen a continuación:
+
+1. Obtener una instancia de una subclase de **SQLiteOpenHelper**, en este caso **BDHelper** `BDHelper helper=new BDHelper(this, BDHelper.NOMBRE_BD, null, 1);`los parámetros son el **context**, el nombre de la base de datos y la versión.
+2. Obtener una instancia de una base de datos **SQLite** `SQLiteDatabase bd=helper.getReadbleDatabase();`
+3. Realizar una búsqueda (query) en la base de datos, en este punto hay dos formas de hacerlo:
+ 1. Utilizando el método **query**
+  * Crear un array del tipo String con el nombre de las columnas a ser retornadas en la búsqueda: `String columnas[]=new String[]{"ID","INTERVALO"};`.
+  * En el caso de una búsqueda filtrada, donde sea necesario utilizar una clausula  WHERE, por ejemplo si en la base de datos del cronómetro se quiere leer los registros cuyo campo **ID** es menor a 10 y mayor a 4, la sentencia **SQL** sería `SELECT ID, INTERVALO FROM REGISTROS WHERE ID < 10 AND ID >4`, adaptando esta sentencia a **Android**, se debe crear un String en el que se omita el propio WHERE,  quedaría `String where="ID < ? AND ID > ?"`, el signo de interrogación deja un espacio para los parámetros que deben ser definidos en otro array según el orden en el que aparecen `String[] selectionArgs=new String[]{"10","4"};`
+  * Obtener un elemento de la clase **Cursor** a través de la sentencia **query** con los parámetros definido anteriormente: `Cursor cursor=bd.query(BDHelper.NOMBRE_TABLA_REG, columnas, where,selectionArgs , null, null, null);`.
+  * Leer los datos del cursor utilizando los métodos `cursor.moveToFirst()` para verificar que existe algún registro según el query solicitado y `cursor.moveToNext();` para iterar sobre cada uno de los registros en el cursor. 
+  * Cerrar el cursor `cursor.close();`  
+6. Cerrar la base de datos `bd.close();`.
+
 ###3. Configuración de la base de datos SQLite.
 
 Crear una subclase de **SQLiteOpenHelper** con el nombre **BDHelper** en el paquete **com.prueba.cronometro**, implementar los métodos **onCreate** y **onUpgrade** e implementar un constructor que haga referencia al constructor de la clase madre (super). En este punto el código es el siguiente:
