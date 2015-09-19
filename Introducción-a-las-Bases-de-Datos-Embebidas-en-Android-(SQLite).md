@@ -13,29 +13,156 @@ La clase **SQLiteOpenHelper** provee dos métodos abstractos que deben ser sobre
 1. **onCreate:** En este método deben incluirse las operaciones de creación de tablas y carga de datos iniciales en la base de datos.
 2. **onUpgrade:** En este método se incluyen las instrucciones de creación de tablas, modificación de tablas ó eliminación de tablas en una base de datos existente.
 
-Los pasos necesarios para crear, acceder y actualizar una base de datos SQLite en Android se resumen acontinuación:
+Los pasos necesarios para crear, acceder y actualizar una base de datos **SQLite** en Android se resumen a continuación:
 
 1. Crear una subclase de **SQLiteOpenHelper**.
 2. Crear un constructor para la clase creada en el paso anterior. el constructor es personalizado, se sugiere que tenga como parámetros un **String** con el nombre de la base de datos y un entero que representa la versión.
 
 ## Ejemplo
 
-En este ejemplo se utiliza el elemento **Chronometer** definido en Android, los registros del cronómetro serán almacenados en una base de datos SQLite.
+En este ejemplo se utiliza el elemento **Chronometer** definido en Android, los registros del cronómetro serán almacenados en una base de datos **SQLite**.
 
-1. En **Android Studio** ó  **Eclipse** cree un nuevo proyecto llamado **Cronometro** (se ha omitido el acento intencionalmente) con la siguiente configuración:
-
- * **package name:** com.prueba.cronometro
+En **Android Studio** ó  **Eclipse** cree un nuevo proyecto llamado **Cronometro** (se ha omitido el acento intencionalmente) con la siguiente configuración:
+ * **Package name:** com.prueba.cronometro
  * **Minimun SDK:** API 10: Android 2.3.3
  * En el diálogo **Ad an Activity to mobile** seleccionar **Blank Activity**
  * **Activity Name:** CronometroActivity.
  * **Layout Name:** layout_cronometro.
-  
+ 
+### 1. Creación del layout de la aplicación
+Cambiar la raíz del layout de **RelativeLayout** a **LinearLayout** con orientación vertical como se observa en el siguiente segmento código.
+```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_height="match_parent" android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin" tools:context=".CronometroActivity">
+
+    <TextView android:text="@string/hello_world" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+``` 
+3. Cambiar el valor del String **hello_world** a **Cronómetro**.
+4. Cambiar los siguientes atributos del TextView:
+ * **android:layout_width**="match_parent".
+ * **android:layout_height**="wrap_content".
+ * **android:textSize**="20sp"
+ * **android:gravity**="center".
+5. Añadir al layout un elemento del tipo **Chronometer** con los siguientes atributos:
+ * **android:layout_width**="match_parent"
+ * **android:layout_height**="0dp"
+ * **android:textSize**="40sp"
+ * **android:gravity**="center"
+ * **android:layout_weight**="2"
+6. Añadir al layout un elemento del tipo **ListView** con los siguientes atributos:
+ * **android:id**="@+id/listaRegistros"
+ * **android:layout_width**="match_parent"
+ * **android:layout_height**="0dp"
+ * **android:background**="#FFFFFF"
+ * **android:layout_weight**="4" 
+7. Añadir al layotu un botón con los siguientes atributos:
+ * **android:id**="@+id/btn_cronometro"
+ * **android:layout_width**="match_parent"
+ * **android:layout_height**="0dp"
+ * **android:layout_weight**="1"
+ * **android:onClick**="controlCronometro"
+ * **android:text**="Iniciar" 
+ El código completo del layout es el siguiente:
+ ```xml
+ <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_height="match_parent" android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin" tools:context=".CronometroActivity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:text="@string/hello_world"
+        android:gravity="center" />
+
+    <Chronometer
+        android:id="@+id/chronometer1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:textSize="40sp"
+        android:gravity="center"
+        android:layout_weight="2"
+        android:text="Chronometer" />
+    <ListView
+        android:id="@+id/listaRegistros"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="#FFFFFF"
+        android:layout_weight="4" >
+    </ListView>
+
+    <Button
+        android:id="@+id/btn_cronometro"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:onClick="controlCronometro"
+        android:text="Iniciar" />
+
+</LinearLayout>
+ ```
+### 2. Modificación del Activity.
+
+La plantilla **Blank Activity**, crea una subclase de **ActionBarActivity**, esta clase ha sido declarada como obsoleta (deprecated) y se recomienda utilizar en su lugar **AppComptActivity**, la primera modificación es esa, el código en este punto debe ser el siguiente:
+
+```java
+package com.prueba.cronometro;
+
+import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import android.view.Menu;
+import android.view.MenuItem;
+
+
+public class CronometroActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.layout_cronometro);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        getMenuInflater().inflate(R.menu.menu_cronometro, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        // Handle action bar item clicks here. The action bar will
+        // automatically handle clicks on the Home/Up button, so long
+        // as you specify a parent activity in AndroidManifest.xml.
+        int id = item.getItemId();
+
+        //noinspection SimplifiableIfStatement
+        if (id == R.id.action_settings) {
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+}
+```
+ 
+
 
 ***
-##**Referencias**
 
+##Referencias
 1. [Opciones de Almacenamiento (Bases de Datos)](http://developer.android.com/guide/topics/data/data-storage.html#db)
 
 ***
-
-
