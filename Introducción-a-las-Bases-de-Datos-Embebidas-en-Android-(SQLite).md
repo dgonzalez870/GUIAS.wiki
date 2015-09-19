@@ -16,7 +16,10 @@ La clase **SQLiteOpenHelper** provee dos métodos abstractos que deben ser sobre
 Los pasos necesarios para crear, acceder y actualizar una base de datos **SQLite** en Android se resumen a continuación:
 
 1. Crear una subclase de **SQLiteOpenHelper**.
-2. Crear un constructor para la clase creada en el paso anterior. el constructor es personalizado, se sugiere que tenga como parámetros un **String** con el nombre de la base de datos y un entero que representa la versión.
+2. Implementar los métodos **onCreate** y **onUpgrade**.
+3. Implementar un constructor que haga referencia al constructor de la clase madre (super).
+4. Crear atributos String públicos estáticos con el nombre de la base de datos y las tablas.
+5. Crear atributos String con instrucciones **SQL** para crear base de datos y tablas.
 
 ## Ejemplo
 
@@ -113,7 +116,8 @@ Cambiar la raíz del layout de **RelativeLayout** a **LinearLayout** con orienta
 
 </LinearLayout>
  ```
-### 2. Modificación del Activity.
+ 
+###2. Modificación del Activity.
 
 La plantilla **Blank Activity**, crea una subclase de **ActionBarActivity**, esta clase ha sido declarada como obsoleta (deprecated) y se recomienda utilizar en su lugar **AppComptActivity**, la primera modificación es esa, el código en este punto debe ser el siguiente:
 
@@ -157,8 +161,41 @@ public class CronometroActivity extends AppCompatActivity {
     }
 }
 ```
- 
+###3. Configuración de la base de datos SQLite.
 
+Crear una subclase de **SQLiteOpenHelper** con el nombre **BDHelper** en el paquete **com.prueba.cronometro**, implementar los métodos **onCreate** y **onUpgrade** e implementar un constructor que haga referencia al constructor de la clase madre (super). En este punto el código es el siguiente:
+
+```java
+package com.prueba.cronometro;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class BDHelper extends SQLiteOpenHelper{
+
+    public BDHelper(Context context, String name, SQLiteDatabase.CursorFactory factory, int version) {
+        super(context, name, factory, version);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase sqLiteDatabase) {
+
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase sqLiteDatabase, int i, int i1) {
+
+    }
+}
+```
+El siguiente paso es crear atributos String que servirán de instrucciones para crear las tablas y acceder a ellas.
+```java
+	public static final String NOMBRE_BD="registros";
+	private final String CREAR_TABLA_REGISTROS="CREATE TABLE REGISTROS(ID INTEGER PRIMARY KEY AUTOINCREMENT, INTERVALO TEXT)";
+	private final String CREAR_TABLA_USUARIOS="CREATE TABLE USUARIOS(ID INTEGER PRIMARY KEY AUTOINCREMENT, NOMBRE TEXT)";
+	public static final String NOMBRE_TABLA_REG="REGISTROS";
+```
 
 ***
 
