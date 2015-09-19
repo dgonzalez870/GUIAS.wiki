@@ -18,11 +18,23 @@ Los pasos necesarios para crear, acceder y actualizar una base de datos SQLite e
 1. Crear una subclase de **SQLiteOpenHelper**.
 2. Crear un constructor para la clase creada en el paso anterior. el constructor es personalizado, se sugiere que tenga como parámetros un **String** con el nombre de la base de datos y un entero que representa la versión.
 
+## Ejemplo
+
+En este ejemplo se utiliza el elemento **Chronometer** definido en Android, los registros del cronómetro serán almacenados en una base de datos SQLite.
+
+1. En **Android Studio** ó  **Eclipse** cree un nuevo proyecto llamado **Cronometro** (se ha omitido el acento intencionalmente) con la siguiente configuración:
+
+ * **package name:** com.prueba.cronometro
+ * **Minimun SDK:** API 10: Android 2.3.3
+ * En el diálogo **Ad an Activity to mobile** seleccionar **Blank Activity**
+ * **Activity Name:** CronometroActivity.
+ * **Layout Name:** layout_cronometro.
+  
 
 ***
 ##**Referencias**
 
-1. [Opciobes de Almacenamiento (Bases de Datos)](http://developer.android.com/guide/topics/data/data-storage.html#db)
+1. [Opciones de Almacenamiento (Bases de Datos)](http://developer.android.com/guide/topics/data/data-storage.html#db)
 
 ***
 
