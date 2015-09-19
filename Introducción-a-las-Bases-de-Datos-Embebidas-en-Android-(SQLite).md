@@ -171,7 +171,47 @@ public class CronometroActivity extends AppCompatActivity {
 }
 ```
 
-Para cumplir con el [funcionamiento requerido](#funcionamiento), se crean instancias de los elementos **Button**, **ListView** y **Chronometer** del layout declarados en el archivo XML utilizando el método del **Activity** `findViewById(R.layout.layout_cronometro)` 
+Para cumplir con el [funcionamiento requerido](#funcionamiento), se crean instancias de los elementos **Button**, **ListView** y **Chronometer** del layout declarados en el archivo XML utilizando el método del **Activity** `findViewById(R.layout.layout_cronometro)`, además debe hacerse un cast para convertir al tipo específico de elemento.
+
+Los datos en la lista de pantalla se cargan a través de un **ArrayAdapter**, el ArrayAdapter mapea los elementos de cualquier implementación de `java.util.List` en los elementos individuales de la lista que se presentarán en pantalla con los atributos descritos en el layout **layout_item_lista**.
+
+Se implementa el método **controlCronometro** pasando como parámetro un elemento **View**, con este parámetro se le dice al sistema que el método está asociado a una vista. En el método **controlCronometro** se inicia y se detiene el cronómetro, se cambia el texto al botón y se guardan los registros en la base de datos.
+
+```java
+    public void controlCronometro(View v){
+        if(!iniciado){
+            cronometro.setBase(SystemClock.elapsedRealtime());
+            cronometro.start();
+            iniciado=true;
+            btn_iniciar.setText("Detener");
+        }else{
+            cronometro.stop();
+            iniciado=false;
+            btn_iniciar.setText("Iniciar");
+            String registroActual=cronometro.getText().toString();
+            adapter.add(registroActual);
+            //Iniica el almacenamiento en la base de datos.
+            BDHelper helper=new BDHelper(this, BDHelper.NOMBRE_BD, null, 1);
+            SQLiteDatabase bd=helper.getWritableDatabase();
+            ContentValues values=new ContentValues();
+            values.put("INTERVALO", registroActual);
+            if(bd.insert(BDHelper.NOMBRE_TABLA_REG, null, values)==-1){
+                Toast.makeText(getApplicationContext(), "Error al insertar datos", Toast.LENGTH_LONG).show();
+            }
+            bd.close();
+        }
+    }
+``` 
+
+### <a name="escrituraEnBD"> Escritura en la base de datos
+Los pasos para escribir en la base de datos se describen a continuación:
+
+1. Obtener una instancia de una subclase de **SQLiteOpenHelper**, en este caso **BDHelper** `BDHelper helper=new BDHelper(this, BDHelper.NOMBRE_BD, null, 1);`los parámetros son el **context**, el nombre de la base de datos y la versión.
+2. Obtener una instancia de una base de datos **SQLite** `SQLiteDatabase bd=helper.getWritableDatabase();`
+3. Obtener una instancia de la clase **ContentValues**, `ContentValues values=new ContentValues();` esta representa los datos que serán guardados en la base de datos.  
+4. Cargar los datos en la instancia de **ContentValues** creada en el paso anterior `values.put("INTERVALO", registroActual);`, los datos se cargan en la forma **clave-valor** donde la clave representa el nombre de la columna en la base de datos.
+5. Insertar los datos en la tabla haciendo uso de la instrucción **insert** `bd.insert(BDHelper.NOMBRE_TABLA_REG, null, values)`, esta instrucción retorna -1 si ocurre un error en la inserción de datos.
+6. Cerrar la base de datos `bd.close();`.
 
 ###3. Configuración de la base de datos SQLite.
 
