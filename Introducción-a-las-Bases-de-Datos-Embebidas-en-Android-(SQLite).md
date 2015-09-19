@@ -25,7 +25,7 @@ Los pasos necesarios para crear, acceder y actualizar una base de datos **SQLite
 
 En este ejemplo se utiliza el elemento **Chronometer** definido en Android, los registros del cronómetro serán almacenados en una base de datos **SQLite**.
 
-###Funcionamiento Requerido:
+####Funcionamiento Requerido
 1. Debe tener un cronómetro que presente en pantalla el tiempo transcurrido.
 2. Debe tener una lista que presente en pantalla los registros anteriores del cronómetro.
 3. Debe incluir un botón inicie el cronómetro y lo detenga, este botón debe presentar el texto **Iniciar** cuando el cronómetro está detenido y **Detener** cuando el cronómetro ha sido iniciado.
@@ -215,7 +215,7 @@ El siguiente paso es crear atributos String que servirán de instrucciones para 
 CREATE TABLE NOMBRE_TABLA(NOMBRE_COLUMNA1 TIPO_DE_DATO1, NOMBRE_COLUMNA1 TIPO_DE_DATO1...)
 ```
 
-En el método **onCreate** añadir la siguiente instrucción: `sqLiteDatabase.execSQL(CREAR_TABLA_REGISTROS);`, **onCreate** pasa como parámetro una instancia de **SQLiteDatabase** que representa la base de datos **SQLite** que ha sido creada, con esta instrucción se crea la tabla de registros en la base de datos. El método **onCreate** se ejecuta solo cuando se crea la base de datos, esto ocurre con la invocación del método `getWritableDatabase` ó `getReadableDatabase`, desde una instancia de **BDHelper** esto se explicará en lineas siguientes.
+En el método **onCreate** añadir la siguiente instrucción: `sqLiteDatabase.execSQL(CREAR_TABLA_REGISTROS);`, **onCreate** pasa como parámetro una instancia de **SQLiteDatabase** que representa la base de datos **SQLite** que ha sido creada, con esta instrucción se crea la tabla de registros en la base de datos. El método **onCreate** se ejecuta solo cuando se crea la base de datos, esto ocurre con la invocación del método `getWritableDatabase` ó `getReadableDatabase`, desde una instancia de **BDHelper** esto se explicará en lineas siguientes [Link-name2](#Funcionamiento Requerido).
 ```java
     @Override
     public void onCreate(SQLiteDatabase sqLiteDatabase) {
