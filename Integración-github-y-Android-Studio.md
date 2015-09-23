@@ -18,10 +18,16 @@ En este corto tutorial se describen los pasos necesarios para configurar el cont
 
 ##Clonar un Repositorio
 
-1. Iniciar Android Studio, en el 
+1. Copiar la ruta del repositorio.
+![copiar](https://github.com/dgonzalez870/GUIAS/blob/master/shareGit/urlRepo.png)
+2. Iniciar Android Studio, ir a **File>New>Project from Version Control>Git**.
+![nuevo](https://github.com/dgonzalez870/GUIAS/blob/master/shareGit/git_import_proy.png)
+3. En el diálogo copiar la ruta al repositorio del proyecto.
+![dialogo](https://github.com/dgonzalez870/GUIAS/blob/master/shareGit/dialogoClone.png)
 
 ## Asociar un proyecto a un repositorio GitHub
 
+###Por línea de comandos
 1. Crear un proyecto en **Android Studio**.
 2. Utilizando la línea de comandos ir a la carpeta del proyecto.
 3. Escribir el comando **git init**, con esto se inicializa un repositorio git local para el proyecto.
@@ -32,6 +38,8 @@ En este corto tutorial se describen los pasos necesarios para configurar el cont
 8. Escribir el comando **git remote -v**, con este se verifica la configuración anterior.
 9. Para cargar los cambios al repositorio remoto que se ha establecido momo origen debe escribirse el comando **git push origin master**
 10. Introducir el nombre de usuario y contraseña.
-11. En **Android Studio** ir a **File>Settings>Version Control**, si no ha sido registradio el proyecto debe aparecer bajo **unregistered roots**, seleccionar el proyecto y hacer click sobre el símbolo **+** y luego en **Ok**. 
-12. En **Android Studio** en la barra de menus seleccionar **VCS** y hacer click en **Enable Version Control Integration** y seleccionar **Git**.
+
+###Por la interfaz gráfica de Android Studio
+1. En **Android Studio** ir a **File>Settings>Version Control**, si no ha sido registradio el proyecto debe aparecer bajo **unregistered roots**, seleccionar el proyecto y hacer click sobre el símbolo **+** y luego en **Ok**. 
+2. En **Android Studio** en la barra de menus seleccionar **VCS** y hacer click en **Enable Version Control Integration** y seleccionar **Git**.
 
