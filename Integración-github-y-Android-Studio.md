@@ -16,6 +16,10 @@ En este corto tutorial se describen los pasos necesarios para configurar el cont
 3. En **Android Studio** ir a **File>Settings** o a través de las teclas **Ctrl+Alt+S**, ir al menú **Version Control>Git**, en la parte superior derecha hacer click en **Test**, debe aparecer el mensaje **"Git executed successfully"**
 4. En la barra de menus seleccionar **VCS** y hacer click en **Enable Version Control Integration** y seleccionar **Git**.
 
+##Clonar un Repositorio
+
+1. Iniciar Android Studio, en el 
+
 ## Asociar un proyecto a un repositorio GitHub
 
 1. Crear un proyecto en **Android Studio**.
