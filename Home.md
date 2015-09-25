@@ -2,6 +2,8 @@
 
 [**1. Integración de Android Studio con GitHub**](https://github.com/dgonzalez870/GUIAS/wiki/Integraci%C3%B3n-github-y-Android-Studio)
 
+[**2. Introducción a las Aplicaciones Android**](https://github.com/dgonzalez870/GUIAS/blob/master/fundamentos/fundamentos.md)
+
 [**2. Carpeta de Recursos**](https://github.com/dgonzalez870/GUIAS/wiki/2.-Carpeta-de-Recursos)
 
 [**3. Primer Proyecto en Android Studio**](https://github.com/dgonzalez870/GUIAS/wiki/1.-Hola-Mundo-Android-Studio)
