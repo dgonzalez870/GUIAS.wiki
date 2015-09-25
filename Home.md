@@ -6,7 +6,7 @@
 
 [**2. Carpeta de Recursos**](https://github.com/dgonzalez870/GUIAS/wiki/2.-Carpeta-de-Recursos)
 
-[**3. Primer Proyecto en Android Studio**](https://github.com/dgonzalez870/HolaAndroid/blob/master/readme.md)
+[**3. Primer Proyecto en Android Studio**](https://github.com/dgonzalez870/HolaAndroid/blob/idiomas/readme.md)
 
 [**4. Introducción a la Internacionalización de Aplicaciones en Android**](https://github.com/dgonzalez870/GUIAS/wiki/3.-Introducci%C3%B3n-a-la-internacionalizaci%C3%B3n-de-aplicaciones-en-Android)
 
