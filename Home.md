@@ -7,15 +7,25 @@
 [**3.  Carpeta de Recursos**](https://github.com/dgonzalez870/GUIAS/wiki/2.-Carpeta-de-Recursos)
 
 [**4.  Primer Proyecto en Android Studio**](https://github.com/dgonzalez870/gitDocs/blob/master/hello.md)
+
 [**5.  Instalar y Ejecutar una Aplicación**](https://github.com/dgonzalez870/gitDocs/blob/master/ejecucion.md)
+
 [**6.  Introducción a la Internacionalización de Aplicaciones en Android**](https://github.com/dgonzalez870/gitDocs/blob/master/inter.md)
+
 [**7.  Configuracion de un Emulador para la Prueba de Aplicaciones**](https://github.com/dgonzalez870/gitDocs/blob/master/emulador.md)
+
 [**8.  Configuración de un Dispositivo Físico para la prueba de Aplicaciones**](https://github.com/dgonzalez870/gitDocs/blob/master/dispositivo.md)
+
 [**9.  Asignación de eventos a un Botón**](https://github.com/dgonzalez870/gitDocs/blob/master/accion_boton.md)
+
 [**10.  Iniciar un Activity**](https://github.com/dgonzalez870/gitDocs/blob/master/iniciarActivity.md)
+
 [**11. Iniciar un Activity y esperar un Resultado**](https://github.com/dgonzalez870/gitDocs/blob/master/activity_for_result.md)
+
 [**12. Creación de Vistas Personalizadas en Android**](https://github.com/dgonzalez870/gitDocs/blob/master/personalizada.md)
+
 [**Manejo de Eventos de toque de pantalla en Vistas Personalizadas**](https://github.com/dgonzalez870/gitDocs/blob/master/toques.md)
+
 [**13. Introducción a las Bases de Datos SQLite en Android**](https://github.com/dgonzalez870/Cronometro)
 
 [**14. Implementación de un AsyncTask**](https://github.com/dgonzalez870/AsyncTaskDemo)
