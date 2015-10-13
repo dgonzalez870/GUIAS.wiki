@@ -24,12 +24,12 @@
 
 [**12. Creación de Vistas Personalizadas en Android**](https://github.com/dgonzalez870/gitDocs/blob/master/personalizada.md)
 
-[**Manejo de Eventos de toque de pantalla en Vistas Personalizadas**](https://github.com/dgonzalez870/gitDocs/blob/master/toques.md)
+[**13. Manejo de Eventos de toque de pantalla en Vistas Personalizadas**](https://github.com/dgonzalez870/gitDocs/blob/master/toques.md)
 
-[**13. Introducción a las Bases de Datos SQLite en Android**](https://github.com/dgonzalez870/Cronometro)
+[**14. Introducción a las Bases de Datos SQLite en Android**](https://github.com/dgonzalez870/Cronometro)
 
-[**14. Implementación de un AsyncTask**](https://github.com/dgonzalez870/AsyncTaskDemo)
+[**15. Implementación de un AsyncTask**](https://github.com/dgonzalez870/AsyncTaskDemo)
 
-[**15. Consumo de servicios web RESTful en Android**](https://github.com/dgonzalez870/ClienteServicioRestFul)
+[**16. Consumo de servicios web RESTful en Android**](https://github.com/dgonzalez870/ClienteServicioRestFul)
 
-[**16. Servicios Android**](https://github.com/dgonzalez870/Servicio-Clima)
+[**17. Servicios Android**](https://github.com/dgonzalez870/Servicio-Clima)
