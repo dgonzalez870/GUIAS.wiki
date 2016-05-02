@@ -4,7 +4,7 @@
 
 [**2.  Introducción a las Aplicaciones Android**](https://github.com/dgonzalez870/GUIAS/blob/master/fundamentos/fundamentos.md)
 
-[**3.  Carpeta de Recursos**](https://github.com/dgonzalez870/GUIAS/wiki/2.-Carpeta-de-Recursos)
+[**3.  Carpeta de Recursos**](https://github.com/dgonzalez870/GUIAS/blob/master/fundamentos/recursos.md)
 
 [**4.  Primer Proyecto en Android Studio**](https://github.com/dgonzalez870/gitDocs/blob/master/hello.md)
 
